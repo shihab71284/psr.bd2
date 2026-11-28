@@ -84,6 +84,11 @@ export default function LandingFooter() {
                   ট্যাক্স আইন নলেজবেস
                 </Link>
               </li>
+              <li>
+                <Link href="/compare/bdtax-taxmate-alternative" className="hover:text-emerald-700 transition-colors">
+                  BDTax বনাম PSR.BD তুলনা
+                </Link>
+              </li>
             </ul>
           </div>
 
