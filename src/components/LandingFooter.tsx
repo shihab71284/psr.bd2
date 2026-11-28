@@ -128,11 +128,15 @@ export default function LandingFooter() {
         {/* Bottom bar */}
         <div className="mt-12 border-t border-slate-200/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} psr.bd (BTCP). সর্বস্বত্ব সংরক্ষিত। আয়কর আইন ২০২৩ ও অডিট নির্দেশিকা অনুযায়ী প্রস্তুত।</p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/about" className="hover:text-emerald-700">About</Link>
+            <Link href="/contact" className="hover:text-emerald-700">Contact</Link>
+            <Link href="/privacy" className="hover:text-emerald-700">Privacy</Link>
+            <Link href="/terms" className="hover:text-emerald-700">Terms</Link>
+            <Link href="/cookies" className="hover:text-emerald-700">Cookies</Link>
             <span className="font-mono text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
               psr.bd
             </span>
-            <span>Proof of Submission of Return</span>
           </div>
         </div>
       </div>
