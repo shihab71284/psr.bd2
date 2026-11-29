@@ -4,29 +4,18 @@
 
 ## Key pages
 
-- Home: https://psr.bd/
-- Pricing (Free and Pro plans): https://psr.bd/pricing
-- Calculators: https://psr.bd/calculators
-- Knowledge base: https://psr.bd/knowledge-base
-  - PSR Certificate (Section 264): https://psr.bd/knowledge-base/psr-certificate-section-264
-  - Audit Shield (Section 104): https://psr.bd/knowledge-base/audit-shield-section-104
-  - Books of Accounts (Section 166): https://psr.bd/knowledge-base/books-of-accounts-section-166
-  - Individual Return Guide: https://psr.bd/knowledge-base/individual-return-guide
-- Sitemap: https://psr.bd/sitemap.xml
-- Login: https://psr.bd/login
+- [Home](https://psr.bd/): Tax chamber compliance dashboard and PSR workflow.
+- [Pricing](https://psr.bd/pricing): Free (first 5 clients/returns) and Pro (unlimited) plans.
+- [Calculators](https://psr.bd/calculators): Bangladesh Income Tax and Section 104 audit shield calculators.
+- [Knowledge Base](https://psr.bd/knowledge-base): Statutory guides under the Income Tax Act 2023.
+  - [PSR Certificate (Section 264)](https://psr.bd/knowledge-base/psr-certificate-section-264)
+  - [Audit Shield (Section 104)](https://psr.bd/knowledge-base/audit-shield-section-104)
+  - [Books of Accounts (Section 166)](https://psr.bd/knowledge-base/books-of-accounts-section-166)
+  - [Individual Return Guide](https://psr.bd/knowledge-base/individual-return-guide)
 
-## What psr.bd does
+## Legal & Contact
 
-- Client management for tax chambers (Free plan: first 5 clients; Pro plan: unlimited)
-- Tax return management (Free plan: first 5 draft returns; Pro plan: unlimited)
-- Deadline tracking (general annual deadline calendar on Free; per-client deadlines on Pro)
-- Free audit risk simulator for the Section 104 audit shield (15% income-growth self-assessment protection)
-- PSR (Proof of Submission of Return, Section 264) preparation support
-- Section 166 books-of-accounts and voucher gap/risk identification
-- Free calculators, blog, knowledge base and checklists
-
-## Contact
-
-- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
-- Phone: +8801578-367800
-- Website: https://psr.bd/
+- [About](https://psr.bd/about) | [Contact](https://psr.bd/contact) | [Privacy](https://psr.bd/privacy) | [Terms](https://psr.bd/terms)
+- [Sitemap](https://psr.bd/sitemap.xml)
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong - 4000, Bangladesh
+- Phone: +8801578367800 | Email: vatx.bd@gmail.com
