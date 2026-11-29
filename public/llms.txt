@@ -8,6 +8,11 @@
 - Pricing (Free and Pro plans): https://psr.bd/pricing
 - Calculators: https://psr.bd/calculators
 - Knowledge base: https://psr.bd/knowledge-base
+  - PSR Certificate (Section 264): https://psr.bd/knowledge-base/psr-certificate-section-264
+  - Audit Shield (Section 104): https://psr.bd/knowledge-base/audit-shield-section-104
+  - Books of Accounts (Section 166): https://psr.bd/knowledge-base/books-of-accounts-section-166
+  - Individual Return Guide: https://psr.bd/knowledge-base/individual-return-guide
+- Sitemap: https://psr.bd/sitemap.xml
 - Login: https://psr.bd/login
 
 ## What psr.bd does
