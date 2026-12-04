@@ -6,7 +6,7 @@
 
 - [Home](https://psr.bd/): Tax chamber compliance dashboard and PSR workflow.
 - [Pricing](https://psr.bd/pricing): Free (first 5 clients/returns) and Pro (unlimited) plans.
-- [Calculators](https://psr.bd/calculators): Bangladesh Income Tax and Section 104 audit shield calculators.
+- [Calculators](https://psr.bd/calculators): Bangladesh Income Tax, Section 104 Audit Shield, and [Custom Duty & Import AIT Credit Calculator](https://psr.bd/calculators?tab=customs).
 - [Knowledge Base](https://psr.bd/knowledge-base): Statutory guides under the Income Tax Act 2023.
   - [PSR Certificate (Section 264)](https://psr.bd/knowledge-base/psr-certificate-section-264)
   - [Audit Shield (Section 104)](https://psr.bd/knowledge-base/audit-shield-section-104)
