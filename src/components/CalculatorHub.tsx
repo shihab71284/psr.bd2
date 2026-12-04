@@ -36,6 +36,7 @@ const TABS = [
   { id: "tds", label: "টিডিএস ক্যালকুলেটর" },
   { id: "advance", label: "অগ্রিম কর" },
   { id: "partnership", label: "অংশীদারি আয় বণ্টন" },
+  { id: "customs", label: "কাস্টমস শুল্ক ও TTI" },
 ];
 
 export default function CalculatorHub({ defaultTab }: { defaultTab?: string }) {
@@ -68,6 +69,7 @@ export default function CalculatorHub({ defaultTab }: { defaultTab?: string }) {
       {active === "tds" && <TdsCalc />}
       {active === "advance" && <AdvanceTaxCalc />}
       {active === "partnership" && <PartnershipCalc />}
+      {active === "customs" && <CustomsDutyCalc />}
     </div>
   );
 }
@@ -500,6 +502,68 @@ function GiftTaxCalc() {
       <div className="mt-4 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-900">
         <p className="font-semibold">{calc.legalRef}</p>
         <p className="mt-0.5 text-slate-600">{calc.note}</p>
+      </div>
+    </Card>
+  );
+}
+
+function CustomsDutyCalc() {
+  const [cifBdt, setCifBdt] = useState(600000);
+  const [cdRate, setCdRate] = useState(25);
+  const [rdRate, setRdRate] = useState(3);
+  const [sdRate, setSdRate] = useState(20);
+  const [vatRate, setVatRate] = useState(15);
+  const [aitRate, setAitRate] = useState(5);
+  const [atRate, setAtRate] = useState(5);
+
+  const calc = useMemo(() => {
+    const av = cifBdt * 1.01;
+    const cd = av * (cdRate / 100);
+    const rd = av * (rdRate / 100);
+    const sdBase = av + cd + rd;
+    const sd = sdBase * (sdRate / 100);
+    const vatBase = sdBase + sd;
+    const vat = vatBase * (vatRate / 100);
+    const ait = av * (aitRate / 100);
+    const at = vatBase * (atRate / 100);
+    const total = cd + rd + sd + vat + ait + at;
+    const tti = av > 0 ? (total / av) * 100 : 0;
+    return { av, cd, rd, sd, vat, ait, at, total, tti };
+  }, [cifBdt, cdRate, rdRate, sdRate, vatRate, aitRate, atRate]);
+
+  return (
+    <Card>
+      <div className="mb-4">
+        <h3 className="text-base font-semibold text-slate-900">কাস্টমস শুল্ক, আমদানি AIT ও TTI ক্যালকুলেটর</h3>
+        <p className="text-xs text-slate-500">
+          আয়কর রিটার্নে আমদানি পর্যায়ের অগ্রিম আয়কর (Import AIT) সমন্বয় এবং মূসক রিটার্নে AT/VAT ক্রেডিট হিসাব করুন।
+        </p>
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        <Field label="CIF মূল্য (টাকা / BDT)">
+          <input type="number" className={inputClass} value={cifBdt} onChange={(e) => setCifBdt(Number(e.target.value) || 0)} />
+        </Field>
+        <Field label="CD %"><input type="number" className={inputClass} value={cdRate} onChange={(e) => setCdRate(Number(e.target.value) || 0)} /></Field>
+        <Field label="RD %"><input type="number" className={inputClass} value={rdRate} onChange={(e) => setRdRate(Number(e.target.value) || 0)} /></Field>
+        <Field label="SD %"><input type="number" className={inputClass} value={sdRate} onChange={(e) => setSdRate(Number(e.target.value) || 0)} /></Field>
+        <Field label="VAT %"><input type="number" className={inputClass} value={vatRate} onChange={(e) => setVatRate(Number(e.target.value) || 0)} /></Field>
+        <Field label="AIT %"><input type="number" className={inputClass} value={aitRate} onChange={(e) => setAitRate(Number(e.target.value) || 0)} /></Field>
+        <Field label="AT %"><input type="number" className={inputClass} value={atRate} onChange={(e) => setAtRate(Number(e.target.value) || 0)} /></Field>
+      </div>
+      <ResultBox
+        items={[
+          { label: "Assessable Value (CIF + 1%)", value: fmt(calc.av) },
+          { label: "CD + RD + SD", value: fmt(calc.cd + calc.rd + calc.sd) },
+          { label: "আমদানি VAT + AT (রিটার্নে সমন্বয়যোগ্য)", value: fmt(calc.vat + calc.at) },
+          { label: "আমদানি AIT (আয়কর রিটার্নে ক্রেডিট)", value: fmt(calc.ait) },
+          { label: `মোট শুল্ক ও কর (TTI: ${calc.tti.toFixed(1)}%)`, value: fmt(calc.total), big: true },
+        ]}
+      />
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-900">
+        <span>HS কোড প্রিসেট, কারেন্সি কনভার্টার ও ওয়াটারফল বিশ্লেষণের জন্য পূর্ণাঙ্গ টুল দেখুন:</span>
+        <a href="https://vatx.bd/tools/customs-duty-calculator/" target="_blank" rel="noreferrer" className="font-bold text-emerald-700 underline">
+          VATX.BD কাস্টমস ডিউটি ক্যালকুলেটর →
+        </a>
       </div>
     </Card>
   );
