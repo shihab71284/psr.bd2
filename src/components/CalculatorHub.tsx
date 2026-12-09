@@ -37,6 +37,8 @@ const TABS = [
   { id: "advance", label: "অগ্রিম কর" },
   { id: "partnership", label: "অংশীদারি আয় বণ্টন" },
   { id: "customs", label: "কাস্টমস শুল্ক ও TTI" },
+  { id: "mushak", label: "মূসক ৯.১ ও এ-চালান স্টুডিও" },
+  { id: "compliance", label: "NBR কমপ্লায়েন্স ক্যালেন্ডার" },
 ];
 
 export default function CalculatorHub({ defaultTab }: { defaultTab?: string }) {
@@ -70,6 +72,8 @@ export default function CalculatorHub({ defaultTab }: { defaultTab?: string }) {
       {active === "advance" && <AdvanceTaxCalc />}
       {active === "partnership" && <PartnershipCalc />}
       {active === "customs" && <CustomsDutyCalc />}
+      {active === "mushak" && <MushakChallanCalc />}
+      {active === "compliance" && <NbrComplianceCalendar />}
     </div>
   );
 }
@@ -568,4 +572,83 @@ function CustomsDutyCalc() {
     </Card>
   );
 }
+
+function MushakChallanCalc() {
+  const [sales, setSales] = useState(1200000);
+  const [rate, setRate] = useState(15);
+  const [inputCredit, setInputCredit] = useState(85000);
+  const [vdsDeducted, setVdsDeducted] = useState(25000);
+
+  const outputVat = (sales * rate) / 100;
+  const netPayable = Math.max(0, outputVat - inputCredit - vdsDeducted);
+  const carryForward = Math.max(0, inputCredit + vdsDeducted - outputVat);
+
+  return (
+    <Card>
+      <div className="mb-4 border-l-4 border-indigo-600 pl-3">
+        <h3 className="text-base font-semibold text-slate-900">মূসক ৯.১ (Mushak 9.1) ও এ-চালান (A-Challan) স্টুডিও</h3>
+        <p className="text-xs text-slate-500">
+          আউটপুট ভ্যাট, উপকরণ কর রেয়াত (Mushak 6.3) এবং VDS সমন্বয় করে নিট প্রদেয় ভ্যাট ও চালান কোড যাচাই করুন।
+        </p>
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        <Field label="মাসিক সরবরাহ মূল্য (৳)">
+          <input type="number" className={inputClass} value={sales} onChange={(e) => setSales(Number(e.target.value) || 0)} />
+        </Field>
+        <Field label="ভ্যাট হার (%)">
+          <select className={inputClass} value={rate} onChange={(e) => setRate(Number(e.target.value) || 15)}>
+            <option value={15}>১৫% (Standard)</option>
+            <option value={10}>১০% (Reduced)</option>
+            <option value={7.5}>৭.৫% (Services)</option>
+            <option value={5}>৫% (Trading)</option>
+          </select>
+        </Field>
+        <Field label="উপকরণ কর রেয়াত / Input VAT (৳)">
+          <input type="number" className={inputClass} value={inputCredit} onChange={(e) => setInputCredit(Number(e.target.value) || 0)} />
+        </Field>
+        <Field label="উৎসে কর্তন / VDS (Mushak 6.6) (৳)">
+          <input type="number" className={inputClass} value={vdsDeducted} onChange={(e) => setVdsDeducted(Number(e.target.value) || 0)} />
+        </Field>
+      </div>
+      <ResultBox
+        items={[
+          { label: "মোট আউটপুট ভ্যাট (Output VAT)", value: fmt(outputVat) },
+          { label: "সমাপনী জের / ক্রেডিট (Carry Forward)", value: fmt(carryForward) },
+          { label: "এ-চালানে নিট প্রদেয় ভ্যাট (Net Payable)", value: fmt(netPayable), big: true },
+        ]}
+      />
+    </Card>
+  );
+}
+
+function NbrComplianceCalendar() {
+  const items = [
+    { task: "মাসিক ভ্যাট রিটার্ন (মূসক ৯.১)", deadline: "প্রতি মাসের ১৫ তারিখ", portal: "vat.gov.bd", note: "বিলম্বে ১০,০০০৳ জরিমানা ও ১% মাসিক সুদ প্রযোজ্য হতে পারে।" },
+    { task: "উৎসে কর (TDS/VDS) এ-চালান জমা", deadline: "কর্তনের পরবর্তী ২ সপ্তাহ", portal: "ibas.finance.gov.bd", note: "সোনালী ব্যাংক বা অনলাইন A-Challan ব্যবহার করুন।" },
+    { task: "মাসিক বেতন টিডিএস রিটার্ন (e-TDS)", deadline: "পরবর্তী মাসের ১৫ তারিখ", portal: "etaxnbr.gov.bd", note: "৭-কলাম বেতন ব্রেকডাউন ও PSR যাচাই।" },
+    { task: "ব্যক্তিগত আয়কর রিটার্ন ও PSR", deadline: "৩০ নভেম্বর", portal: "etaxnbr.gov.bd", note: "ধারা ২৬৪ অনুযায়ী ৩৮+ সেবায় PSR বাধ্যতামূলক।" },
+  ];
+
+  return (
+    <Card>
+      <div className="mb-4 border-l-4 border-indigo-600 pl-3">
+        <h3 className="text-base font-semibold text-slate-900">NBR কমপ্লায়েন্স ক্যালেন্ডার ও ডেডলাইন</h3>
+        <p className="text-xs text-slate-500">ভ্যাট, টিডিএস এবং আয়কর আইন ২০২৩ অনুযায়ী নিয়মিত কর জমা ও রিটার্ন দাখিলের সময়সূচি।</p>
+      </div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {items.map((it) => (
+          <div key={it.task} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-slate-900">{it.task}</span>
+              <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-700">{it.deadline}</span>
+            </div>
+            <p className="mt-1.5 text-xs text-slate-600">{it.note}</p>
+            <div className="mt-2 text-[11px] font-mono text-slate-500">Portal: {it.portal}</div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 
