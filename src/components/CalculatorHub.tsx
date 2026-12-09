@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import TaxRebateSimulator from "@/components/TaxRebateSimulator";
+import PwdGpPanel from "@/components/PwdGpPanel";
 import {
   CATEGORY_LABELS,
   DEPRECIATION_RATES,
@@ -37,6 +38,7 @@ const TABS = [
   { id: "advance", label: "অগ্রিম কর" },
   { id: "partnership", label: "অংশীদারি আয় বণ্টন" },
   { id: "customs", label: "কাস্টমস শুল্ক ও TTI" },
+  { id: "pwdgp", label: "PWD রেট ও GP কর" },
   { id: "mushak", label: "মূসক ৯.১ ও এ-চালান স্টুডিও" },
   { id: "compliance", label: "NBR কমপ্লায়েন্স ক্যালেন্ডার" },
 ];
@@ -72,6 +74,7 @@ export default function CalculatorHub({ defaultTab }: { defaultTab?: string }) {
       {active === "advance" && <AdvanceTaxCalc />}
       {active === "partnership" && <PartnershipCalc />}
       {active === "customs" && <CustomsDutyCalc />}
+      {active === "pwdgp" && <PwdGpPanel />}
       {active === "mushak" && <MushakChallanCalc />}
       {active === "compliance" && <NbrComplianceCalendar />}
     </div>
