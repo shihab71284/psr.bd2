@@ -59,29 +59,29 @@ export default function LandingHero({ onWriteBlogClick }: LandingHeroProps) {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
-              onClick={scrollToBlog}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-emerald-700/20 transition-all hover:bg-emerald-700 hover:shadow-lg active:scale-[0.99]"
-            >
-              <PenTool className="h-4 w-4" />
-              লাউঞ্জিং পেজেই ব্লগ লিখুন
-            </button>
-
-            <button
-              type="button"
               onClick={scrollToTool}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-2xs transition-all hover:bg-slate-50 hover:border-slate-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-700/20 transition-all hover:bg-emerald-700 hover:shadow-lg active:scale-[0.99]"
             >
-              <TrendingUp className="h-4 w-4 text-emerald-600" />
+              <TrendingUp className="h-4 w-4" />
               ফ্রি অডিট ঝুঁকি চেকার
             </button>
 
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-900 bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-all hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-2xs transition-all hover:bg-slate-50 hover:border-slate-400"
             >
               আইনজীবী ড্যাশবোর্ড
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-emerald-600" />
             </Link>
+
+            <button
+              type="button"
+              onClick={scrollToBlog}
+              className="inline-flex items-center gap-1.5 rounded-xl px-4 py-3 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-50"
+            >
+              <PenTool className="h-4 w-4" />
+              কমিউনিটি ব্লগে লিখুন
+            </button>
           </div>
 
           {/* Trust badges */}

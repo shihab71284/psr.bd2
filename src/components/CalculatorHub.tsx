@@ -668,6 +668,18 @@ function CustomsDutyCalc() {
           { label: `মোট শুল্ক ও কর (TTI: ${calc.tti.toFixed(1)}%)`, value: fmt(calc.total), big: true },
         ]}
       />
+      {calc.total > 0 && (
+        <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+          <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+            <span>নন-ক্রেডিটেবল খরচ (CD+RD+SD): {Math.round(((calc.cd + calc.rd + calc.sd) / calc.total) * 100)}%</span>
+            <span>রিটার্নে সমন্বয়যোগ্য (VAT+AT+AIT): {Math.round(((calc.vat + calc.at + calc.ait) / calc.total) * 100)}%</span>
+          </div>
+          <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="bg-amber-500 transition-all" style={{ width: `${((calc.cd + calc.rd + calc.sd) / calc.total) * 100}%` }} />
+            <div className="bg-emerald-600 transition-all" style={{ width: `${((calc.vat + calc.at + calc.ait) / calc.total) * 100}%` }} />
+          </div>
+        </div>
+      )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-900">
         <span>HS কোড প্রিসেট, কারেন্সি কনভার্টার ও ওয়াটারফল বিশ্লেষণের জন্য পূর্ণাঙ্গ টুল দেখুন:</span>
         <a href="https://vatx.bd/tools/customs-duty-calculator/" target="_blank" rel="noreferrer" className="font-bold text-emerald-700 underline">
