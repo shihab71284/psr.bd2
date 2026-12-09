@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import TaxRebateSimulator from "@/components/TaxRebateSimulator";
 import PwdGpPanel from "@/components/PwdGpPanel";
 import {
@@ -514,6 +514,17 @@ function GiftTaxCalc() {
   );
 }
 
+interface TariffRow {
+  hs: string;
+  desc: string;
+  cd: number;
+  rd: number;
+  sd: number;
+  vat: number;
+  ait: number;
+  at: number;
+}
+
 function CustomsDutyCalc() {
   const [cifBdt, setCifBdt] = useState(600000);
   const [cdRate, setCdRate] = useState(25);
@@ -523,16 +534,66 @@ function CustomsDutyCalc() {
   const [aitRate, setAitRate] = useState(5);
   const [atRate, setAtRate] = useState(5);
 
+  const [tariffDb, setTariffDb] = useState<TariffRow[]>([]);
+  const [hsQuery, setHsQuery] = useState("");
+  const [selectedHs, setSelectedHs] = useState<TariffRow | null>(null);
+  const [showHsDropdown, setShowHsDropdown] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/data/tariff-db.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data) => {
+        if (active && Array.isArray(data)) setTariffDb(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const hsMatches = useMemo(() => {
+    if (!tariffDb.length) return [];
+    const q = hsQuery.trim().toLowerCase();
+    if (!q) return tariffDb.slice(0, 20);
+    const qDigits = q.replace(/[\s.]/g, "");
+    const prefix: TariffRow[] = [];
+    const rest: TariffRow[] = [];
+    for (let i = 0; i < tariffDb.length; i++) {
+      const row = tariffDb[i];
+      const hsLow = row.hs.toLowerCase();
+      if (qDigits && (hsLow.startsWith(qDigits) || hsLow.replace(/^0+/, "").startsWith(qDigits))) {
+        prefix.push(row);
+      } else if (hsLow.includes(qDigits || q) || row.desc.toLowerCase().includes(q)) {
+        rest.push(row);
+      }
+      if (prefix.length >= 25) break;
+    }
+    return prefix.concat(rest).slice(0, 25);
+  }, [tariffDb, hsQuery]);
+
+  const applyTariff = (row: TariffRow) => {
+    setSelectedHs(row);
+    setHsQuery(`${row.hs} — ${row.desc}`);
+    setCdRate(row.cd);
+    setRdRate(row.rd);
+    setSdRate(row.sd);
+    setVatRate(row.vat);
+    setAitRate(row.ait);
+    setAtRate(row.at);
+    setShowHsDropdown(false);
+  };
+
   const calc = useMemo(() => {
     const av = cifBdt * 1.01;
-    const cd = av * (cdRate / 100);
-    const rd = av * (rdRate / 100);
+    const cd = cdRate > 100 ? cdRate : av * (cdRate / 100);
+    const rd = rdRate > 100 ? rdRate : av * (rdRate / 100);
     const sdBase = av + cd + rd;
-    const sd = sdBase * (sdRate / 100);
+    const sd = sdRate > 500 ? sdRate : sdBase * (sdRate / 100);
     const vatBase = sdBase + sd;
-    const vat = vatBase * (vatRate / 100);
-    const ait = av * (aitRate / 100);
-    const at = vatBase * (atRate / 100);
+    const vat = vatRate > 100 ? vatRate : vatBase * (vatRate / 100);
+    const ait = aitRate > 100 ? aitRate : av * (aitRate / 100);
+    const at = atRate > 100 ? atRate : vatBase * (atRate / 100);
     const total = cd + rd + sd + vat + ait + at;
     const tti = av > 0 ? (total / av) * 100 : 0;
     return { av, cd, rd, sd, vat, ait, at, total, tti };
@@ -546,16 +607,57 @@ function CustomsDutyCalc() {
           আয়কর রিটার্নে আমদানি পর্যায়ের অগ্রিম আয়কর (Import AIT) সমন্বয় এবং মূসক রিটার্নে AT/VAT ক্রেডিট হিসাব করুন।
         </p>
       </div>
+      <div className="relative mb-4">
+        <div className="mb-1 flex items-center justify-between text-xs font-medium text-slate-600">
+          <span>HS Code বা পণ্যের নাম দিয়ে খুঁজুন ({tariffDb.length > 0 ? `${tariffDb.length.toLocaleString()}টি NBR ট্যারিফ` : "লোড হচ্ছে..."})</span>
+          {selectedHs && <span className="font-semibold text-emerald-700">নির্বাচিত: {selectedHs.hs}</span>}
+        </div>
+        <input
+          type="text"
+          className={inputClass}
+          value={hsQuery}
+          onFocus={() => setShowHsDropdown(true)}
+          onBlur={() => setTimeout(() => setShowHsDropdown(false), 180)}
+          onChange={(e) => {
+            setHsQuery(e.target.value);
+            setShowHsDropdown(true);
+          }}
+          placeholder="যেমন: 85171300, Smartphone, Solar, Laptop..."
+        />
+        {showHsDropdown && hsMatches.length > 0 && (
+          <div className="absolute z-30 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
+            {hsMatches.map((row) => (
+              <button
+                key={row.hs}
+                type="button"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  applyTariff(row);
+                }}
+                className="flex w-full items-center justify-between gap-2 border-b border-slate-100 px-3 py-2 text-left text-xs hover:bg-emerald-50 last:border-b-0"
+              >
+                <span className="truncate">
+                  <strong className="mr-2 font-mono text-emerald-700">{row.hs}</strong>
+                  <span className="text-slate-700">{row.desc}</span>
+                </span>
+                <span className="shrink-0 font-mono text-[11px] text-slate-500">
+                  CD:{row.cd > 100 ? `৳${row.cd}` : `${row.cd}%`} SD:{row.sd > 500 ? `৳${row.sd}` : `${row.sd}%`} VAT:{row.vat > 100 ? `৳${row.vat}` : `${row.vat}%`}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <Field label="CIF মূল্য (টাকা / BDT)">
           <input type="number" className={inputClass} value={cifBdt} onChange={(e) => setCifBdt(Number(e.target.value) || 0)} />
         </Field>
-        <Field label="CD %"><input type="number" className={inputClass} value={cdRate} onChange={(e) => setCdRate(Number(e.target.value) || 0)} /></Field>
-        <Field label="RD %"><input type="number" className={inputClass} value={rdRate} onChange={(e) => setRdRate(Number(e.target.value) || 0)} /></Field>
-        <Field label="SD %"><input type="number" className={inputClass} value={sdRate} onChange={(e) => setSdRate(Number(e.target.value) || 0)} /></Field>
-        <Field label="VAT %"><input type="number" className={inputClass} value={vatRate} onChange={(e) => setVatRate(Number(e.target.value) || 0)} /></Field>
-        <Field label="AIT %"><input type="number" className={inputClass} value={aitRate} onChange={(e) => setAitRate(Number(e.target.value) || 0)} /></Field>
-        <Field label="AT %"><input type="number" className={inputClass} value={atRate} onChange={(e) => setAtRate(Number(e.target.value) || 0)} /></Field>
+        <Field label={cdRate > 100 ? "CD (Fixed ৳)" : "CD %"}><input type="number" className={inputClass} value={cdRate} onChange={(e) => setCdRate(Number(e.target.value) || 0)} /></Field>
+        <Field label={rdRate > 100 ? "RD (Fixed ৳)" : "RD %"}><input type="number" className={inputClass} value={rdRate} onChange={(e) => setRdRate(Number(e.target.value) || 0)} /></Field>
+        <Field label={sdRate > 500 ? "SD (Fixed ৳)" : "SD %"}><input type="number" className={inputClass} value={sdRate} onChange={(e) => setSdRate(Number(e.target.value) || 0)} /></Field>
+        <Field label={vatRate > 100 ? "VAT (Fixed ৳)" : "VAT %"}><input type="number" className={inputClass} value={vatRate} onChange={(e) => setVatRate(Number(e.target.value) || 0)} /></Field>
+        <Field label={aitRate > 100 ? "AIT (Fixed ৳)" : "AIT %"}><input type="number" className={inputClass} value={aitRate} onChange={(e) => setAitRate(Number(e.target.value) || 0)} /></Field>
+        <Field label={atRate > 100 ? "AT (Fixed ৳)" : "AT %"}><input type="number" className={inputClass} value={atRate} onChange={(e) => setAtRate(Number(e.target.value) || 0)} /></Field>
       </div>
       <ResultBox
         items={[
