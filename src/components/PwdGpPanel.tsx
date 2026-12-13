@@ -199,6 +199,10 @@ export default function PwdGpPanel() {
             <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-emerald-800">
               <span>নিট প্রদেয় চেক</span><span>{fmt(pwd.net)}</span>
             </div>
+            <div className="mt-3 flex items-center justify-between rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs text-indigo-900">
+              <span>বাল্ক টেন্ডার BOQ ও সার্টিফাইড রিটার্ন ফাইলিংয়ের জন্য প্রো প্ল্যান দেখুন</span>
+              <a href="/pricing" className="rounded-md bg-indigo-600 px-2.5 py-1 font-bold text-white hover:bg-indigo-700">Pro Plan →</a>
+            </div>
           </div>
         </div>
       ) : (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { retrieveStatutoryContext } from "@/lib/taxKnowledgeRag";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -43,10 +44,20 @@ export default function ChatAssistant() {
       if (res.ok && data?.reply) {
         setMessages([...next, { role: "assistant", content: data.reply }]);
       } else {
-        setUnavailable(true);
+        const rag = retrieveStatutoryContext(text, 1);
+        if (rag.length > 0) {
+          setMessages([...next, { role: "assistant", content: `${rag[0].title} (${rag[0].citation}): ${rag[0].summary}` }]);
+        } else {
+          setUnavailable(true);
+        }
       }
     } catch {
-      setUnavailable(true);
+      const rag = retrieveStatutoryContext(text, 1);
+      if (rag.length > 0) {
+        setMessages([...next, { role: "assistant", content: `${rag[0].title} (${rag[0].citation}): ${rag[0].summary}` }]);
+      } else {
+        setUnavailable(true);
+      }
     } finally {
       setSending(false);
     }
