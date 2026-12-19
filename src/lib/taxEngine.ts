@@ -727,3 +727,64 @@ export const RETURN_TYPES = [
   { value: "IT-12", bn: "IT-12 (ব্যবসায়িক আয়সহ)", en: "IT-12 (with Business Income)" },
   { value: "IT-11CHA2016", bn: "IT-11CHA2016 (অংশীদারি ফার্ম)", en: "IT-11CHA2016 (Partnership)" },
 ];
+
+// ---- SRO 443/444/449-Law/Income Tax/2026 (IRD gazette 17 Dec 2026, immediate effect) ----
+
+/** SRO 443: firms & associations of persons, AY 2026-27 progressive slabs. */
+export const FIRM_AOP_SLABS_2026_27: { width: number; rate: number }[] = [
+  { width: 400000, rate: 0 },
+  { width: 300000, rate: 0.1 },
+  { width: 400000, rate: 0.15 },
+  { width: 500000, rate: 0.2 },
+  { width: 2000000, rate: 0.25 },
+  { width: Infinity, rate: 0.275 },
+];
+
+/** SRO 444: eligible agricultural/fisheries/livestock income of individuals. */
+export const FARM_INCOME_SLABS: { width: number; rate: number }[] = [
+  { width: 300000, rate: 0.05 },
+  { width: 500000, rate: 0.1 },
+  { width: Infinity, rate: 0.15 },
+];
+
+/** SRO 449: textile manufacturing business income, 15% until tax year 2029-30,
+ *  eligibility widened from "company" to "person" (proprietorships/partnerships included). */
+export const TEXTILE_MANUFACTURING_RATE = 0.15;
+
+export function calculateSlabTax(
+  income: number,
+  bands: { width: number; rate: number }[]
+): { grossTax: number; slabs: SlabBreakdown[] } {
+  let remaining = Math.max(0, income);
+  let cursor = 0;
+  let grossTax = 0;
+  const slabs: SlabBreakdown[] = [];
+  for (const band of bands) {
+    if (remaining <= 0) break;
+    const bandAmount = Math.min(remaining, band.width);
+    const taxOnBand = bandAmount * band.rate;
+    slabs.push({
+      from: cursor,
+      to: band.width === Infinity ? null : cursor + band.width,
+      rate: band.rate,
+      taxableInBand: bandAmount,
+      taxOnBand,
+    });
+    grossTax += taxOnBand;
+    remaining -= bandAmount;
+    cursor += band.width;
+  }
+  return { grossTax, slabs };
+}
+
+export function calculateFirmAopTax(income: number) {
+  return calculateSlabTax(income, FIRM_AOP_SLABS_2026_27);
+}
+
+export function calculateFarmIncomeTax(income: number) {
+  return calculateSlabTax(income, FARM_INCOME_SLABS);
+}
+
+export function calculateTextileManufacturingTax(income: number) {
+  return Math.max(0, income) * TEXTILE_MANUFACTURING_RATE;
+}
