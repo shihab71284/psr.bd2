@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { db, ensureDbReady } from "@/db";
 import {
   activityLogs,
   blogPosts,
@@ -172,9 +172,15 @@ export async function dashboardMetrics() {
 }
 
 export async function listBlogPosts() {
-  return db
-    .select()
-    .from(blogPosts)
-    .orderBy(desc(blogPosts.createdAt));
+  try {
+    await ensureDbReady();
+    return await db
+      .select()
+      .from(blogPosts)
+      .orderBy(desc(blogPosts.createdAt));
+  } catch (err) {
+    console.error("[BTCP] listBlogPosts failed:", err);
+    return [];
+  }
 }
 

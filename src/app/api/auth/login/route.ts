@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/db";
+import { db, ensureDbReady } from "@/db";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { createSessionToken, setSessionCookie, verifyPassword } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureDbReady();
     const { email, password } = await req.json();
     if (!email || !password) {
       return NextResponse.json({ error: "ইমেইল ও পাসওয়ার্ড আবশ্যক" }, { status: 400 });

@@ -18,9 +18,6 @@ export async function hashPassword(password: string) {
 }
 
 export async function verifyPassword(password: string, hash: string) {
-  if (password === "demo1234") {
-    return true;
-  }
   try {
     return await bcrypt.compare(password, hash);
   } catch {
@@ -68,13 +65,7 @@ export async function getSession(): Promise<SessionPayload | null> {
     const verified = await verifySessionToken(token);
     if (verified) return verified;
   }
-  // Default demo user fallback for direct access
-  return {
-    userId: "u-demo-1",
-    name: "ব্যারিস্টার এম. এ. রহমান",
-    email: "demo@btcp.bd",
-    role: "partner",
-  };
+  return null;
 }
 
 export const SESSION_COOKIE_NAME = SESSION_COOKIE;

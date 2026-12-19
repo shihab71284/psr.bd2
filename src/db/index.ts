@@ -1,6 +1,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { createMockDb } from "./mockDb";
+import { ensureSchema } from "./init";
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -44,4 +45,16 @@ if (isValidPostgresUrl) {
 
 export const pool = poolInstance as Pool;
 export const db: ReturnType<typeof drizzle> = dbInstance;
+
+// Create tables on first use (fresh/empty database). Fire-and-forget at
+// module load; critical paths await ensureDbReady() before querying.
+if (poolInstance) {
+  void ensureSchema(poolInstance);
+}
+
+export async function ensureDbReady(): Promise<void> {
+  if (poolInstance) {
+    await ensureSchema(poolInstance);
+  }
+}
 
