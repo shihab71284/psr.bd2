@@ -23,6 +23,14 @@ export default function PrivacyPage() {
           to maintain secure sign-in. Aggregated site usage is measured via Google Analytics 4 (`G-7R4Z3777T7`)
           without transmitting personally identifiable tax data.
         </p>
+        <h2 className="font-semibold text-slate-900">Advertising cookies</h2>
+        <p>
+          Third parties, including Google, use cookies to serve ads based on your prior visits to
+          this website and other websites. Google&apos;s use of advertising cookies enables it and
+          its partners to serve ads to you based on your visit to this site and/or other sites on
+          the Internet. You may opt out of personalised advertising by visiting{" "}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-emerald-700 underline">Google Ads Settings</a>.
+        </p>
         <p>
           For privacy requests, contact <a href="mailto:support@psr.bd" className="text-emerald-700 underline">support@psr.bd</a>.
         </p>

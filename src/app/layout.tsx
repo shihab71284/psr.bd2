@@ -374,7 +374,7 @@ const faqJsonLd = {
       acceptedAnswer: {
         "@type": "Answer",
         inLanguage: "en",
-        text: "Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh. Phone: +8801578367800, +8801917179881. Website: https://psr.bd/",
+        text: "Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh. Phone: +8801578367800. Website: https://psr.bd/",
       },
     },
   ],
