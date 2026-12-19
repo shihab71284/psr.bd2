@@ -1,21 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SignJWT, jwtVerify } from "jose";
+import { jwtVerify } from "jose";
 
 const SESSION_COOKIE = "btcp_session";
 const secretString = process.env.AUTH_SECRET || "btcp-dev-secret-change-me-please-32chars";
 const secret = new TextEncoder().encode(secretString);
 
-const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/register", "/api/auth/logout", "/api/health"];
+// Private app area: login is free, but a session is required.
+// Everything else (homepage, guides, knowledge-base, calculators, lawyers,
+// deadlines, pricing, login, register, checkout/confirmation) stays open.
+const PRIVATE_PREFIXES = ["/dashboard", "/clients", "/returns", "/gifts"];
+const PRIVATE_EXACT = ["/subscription"];
+
+function isPrivatePath(pathname: string): boolean {
+  if (PRIVATE_EXACT.includes(pathname)) return true;
+  return PRIVATE_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p + "/")
+  );
+}
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  if (
-    PUBLIC_PATHS.some((p) => pathname === p) ||
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/public") ||
-    pathname.match(/\.(png|jpg|jpeg|svg|ico|css|js)$/)
-  ) {
+  if (!isPrivatePath(pathname)) {
     return NextResponse.next();
   }
 
@@ -31,31 +37,8 @@ export async function proxy(req: NextRequest) {
   }
 
   if (!valid) {
-    // Automatically issue demo session so the application opens directly without blocking
-    try {
-      const demoToken = await new SignJWT({
-        userId: "u-demo-1",
-        name: "ব্যারিস্টার এম. এ. রহমান",
-        email: "demo@btcp.bd",
-        role: "partner",
-      })
-        .setProtectedHeader({ alg: "HS256" })
-        .setIssuedAt()
-        .setExpirationTime("7d")
-        .sign(secret);
-
-      const res = NextResponse.next();
-      res.cookies.set(SESSION_COOKIE, demoToken, {
-        httpOnly: true,
-        secure: true,
-        sameSite: "none",
-        path: "/",
-        maxAge: 60 * 60 * 24 * 7,
-      });
-      return res;
-    } catch {
-      return NextResponse.next();
-    }
+    const loginUrl = new URL("/login", req.url);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();

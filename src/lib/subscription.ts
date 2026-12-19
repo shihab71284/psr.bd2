@@ -217,7 +217,10 @@ export async function getVerifiedPayment(paymentId: string) {
 }
 
 /** ব্যবহারকারীর সর্বশেষ সক্রিয় সাবস্ক্রিপশন (ম্যানেজ পেজের জন্য)। */
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function getLatestSubscriptionForUser(userId: string) {
+  if (!UUID_RE.test(userId)) return null;
   const [sub] = await db
     .select()
     .from(subscriptions)
@@ -229,6 +232,7 @@ export async function getLatestSubscriptionForUser(userId: string) {
 
 /** পেমেন্ট ইতিহাস (ম্যানেজ পেজের জন্য)। */
 export async function listPaymentsForUser(userId: string, limit = 10) {
+  if (!UUID_RE.test(userId)) return [];
   return db
     .select()
     .from(payments)
