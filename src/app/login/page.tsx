@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { Zap, ShieldCheck, CheckCircle2, Lock } from "lucide-react";
+import { ShieldCheck, CheckCircle2, Lock } from "lucide-react";
 import PsrLogo from "@/components/PsrLogo";
 
 export default function LoginPage() {
@@ -9,8 +9,8 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [email, setEmail] = useState("demo@btcp.bd");
-  const [password, setPassword] = useState("demo1234");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [name, setName] = useState("");
 
   async function performLogin(loginEmail: string, loginPass: string) {
@@ -152,34 +152,8 @@ export default function LoginPage() {
             {mode === "login" ? "আপনার একাউন্টে প্রবেশ করুন" : "ফার্মের জন্য একাউন্ট তৈরি করুন"}
           </h2>
           <p className="mt-1 text-xs text-slate-500">
-            {mode === "login" ? "ডেমো ক্রিডেনশিয়াল নিচে প্রস্তুত রয়েছে" : "প্রধান পার্টনার হিসেবে অ্যাকাউন্ট তৈরি হবে"}
+            {mode === "login" ? "ফ্রি একাউন্ট দিয়ে লগিন করুন, অথবা নতুন একাউন্ট তৈরি করুন" : "প্রধান পার্টনার হিসেবে অ্যাকাউন্ট তৈরি হবে"}
           </p>
-
-          {mode === "login" && (
-            <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-900 shadow-2xs">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold">সরাসরি অ্যাক্সেস:</span>
-                <span className="rounded bg-emerald-200/80 px-1.5 py-0.5 font-mono text-[11px] font-bold">ডেমো সক্রিয়</span>
-              </div>
-              <p className="mt-1 font-mono text-slate-700">
-                আইডি: <strong className="text-emerald-950">demo@btcp.bd</strong> | পাসওয়ার্ড: <strong className="text-emerald-950">demo1234</strong>
-              </p>
-              <div className="mt-3 flex flex-col gap-2">
-                <button
-                  id="btn-direct-dashboard-open"
-                  type="button"
-                  disabled={loading}
-                  onClick={() => {
-                    performLogin("demo@btcp.bd", "demo1234");
-                  }}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700 transition disabled:opacity-50"
-                >
-                  <Zap className="h-4 w-4 fill-current" />
-                  <span>সরাসরি ড্যাশবোর্ড ওপেন করুন</span>
-                </button>
-              </div>
-            </div>
-          )}
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             {mode === "register" && (
