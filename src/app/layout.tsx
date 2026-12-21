@@ -71,7 +71,7 @@ const jsonLd = {
     "BTCP",
     "PSR.BD"
   ],
-  description: "Specialized tax legal and compliance chamber in Chittagong at 114, Alkaran, GPO, Kotowali. Authoritative legal consultation for Section 264 Proof of Submission of Return (PSR) certification across 43 services, Section 104 Audit Shield simulations (15% growth audit protection), Section 166 books-of-accounts and cash loan compliance, and chamber management.",
+  description: "Specialized tax legal and compliance chamber in Chittagong at 114, Alkaran, GPO, Kotowali. Authoritative legal consultation for Section 264 Proof of Submission of Return (PSR) certification for Section 264 services, Section 104 Audit Shield simulations (15% growth audit protection), Section 166 books-of-accounts and cash loan compliance, and chamber management.",
   url: "https://psr.bd/",
   logo: "https://psr.bd/favicon.svg",
   image: "https://psr.bd/og-image.svg",
@@ -134,7 +134,7 @@ const jsonLd = {
         itemOffered: {
           "@type": "Service",
           name: "Section 264 PSR (Proof of Submission of Return) Certification Support",
-          description: "Verification, documentation, and issuance assistance for Proof of Submission of Return (PSR) mandated for 43 statutory economic services under Section 264 of the Income Tax Act 2023."
+          description: "Verification, documentation, and issuance assistance for Proof of Submission of Return (PSR) mandated for statutory services under Section 264 of the Income Tax Act 2023."
         }
       },
       {
@@ -364,7 +364,7 @@ const faqJsonLd = {
       acceptedAnswer: {
         "@type": "Answer",
         inLanguage: "bn",
-        text: "ঠিকানা: ১১৪, আলকরণ, জিপিও, কোতোয়ালি, চট্টগ্রাম - ৪০০০, বাংলাদেশ। ফোন: +৮৮০১৫৭৮৩৬৭৮০০, +৮৮০১৯১৭১৭৯৮৮১। ওয়েবসাইট: https://psr.bd/",
+        text: "ঠিকানা: ১১৪, আলকরণ, জিপিও, কোতোয়ালি, চট্টগ্রাম - ৪০০০, বাংলাদেশ। ফোন: +৮৮০১৫৭৮-৩৬৭৮০০। ওয়েবসাইট: https://psr.bd/",
       },
     },
     {

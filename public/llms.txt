@@ -11,11 +11,17 @@
   - [PSR Certificate (Section 264)](https://psr.bd/knowledge-base/psr-certificate-section-264)
   - [Audit Shield (Section 104)](https://psr.bd/knowledge-base/audit-shield-section-104)
   - [Books of Accounts (Section 166)](https://psr.bd/knowledge-base/books-of-accounts-section-166)
-  - [Individual Return Guide](https://psr.bd/knowledge-base/individual-return-guide)
+  - [Individual Return Guide 2026-27](https://psr.bd/knowledge-base/individual-return-guide): Tax-free limit Tk 4,00,000, slabs 10-30%, filing windows (no additional tax until 31 Dec 2026), e-return steps and worked example.
+  - [Minimum Tax 2026-27](https://psr.bd/knowledge-base/minimum-tax-bangladesh-2026): Tk 5,000 nationwide, Tk 1,000 on first return.
+  - [Investment Tax Rebate](https://psr.bd/knowledge-base/investment-tax-rebate-calculation): Lowest of 3% of taxable income, 10% of investment, Tk 7,50,000.
+  - [Late Return Additional Tax](https://psr.bd/knowledge-base/late-return-penalty-section-266): Jan-Mar 2% (min Tk 3,000), Apr-Jun 5% (min Tk 5,000).
+  - [SRO 443/444/449 Rates 2026](https://psr.bd/knowledge-base/sro-443-444-449-income-tax-rates-2026): Firm/AOP slabs, farm income, textile 15%.
+  - [A-Challan & Sonali Bank e-Challan Guide](https://psr.bd/guides/a-challan-sonali-bank-e-challan-guide)
 
 ## Legal & Contact
 
 - [About](https://psr.bd/about) | [Contact](https://psr.bd/contact) | [Privacy](https://psr.bd/privacy) | [Terms](https://psr.bd/terms)
 - [Sitemap](https://psr.bd/sitemap.xml)
 - Address: 114, Alkaran, GPO, Kotowali, Chittagong - 4000, Bangladesh
-- Phone: +8801578367800 | Email: vatx.bd@gmail.com
+- Phone: +8801578-367800
+- Last updated: 21 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com
