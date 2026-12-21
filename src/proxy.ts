@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 
 const SESSION_COOKIE = "btcp_session";
-const secretString = process.env.AUTH_SECRET || "btcp-dev-secret-change-me-please-32chars";
+// Fail closed if AUTH_SECRET is unset: private pages stay locked rather
+// than trusting a public fallback secret from the repo.
+const secretString = process.env.AUTH_SECRET || "";
 const secret = new TextEncoder().encode(secretString);
 
 // Private app area: login is free, but a session is required.
@@ -27,7 +29,7 @@ export async function proxy(req: NextRequest) {
 
   const token = req.cookies.get(SESSION_COOKIE)?.value;
   let valid = false;
-  if (token) {
+  if (token && secretString) {
     try {
       await jwtVerify(token, secret);
       valid = true;

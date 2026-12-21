@@ -27,6 +27,14 @@ import {
   getChamberPlan,
 } from "@/lib/subscription";
 
+// Server actions are directly invocable POST endpoints; the proxy only
+// guards page paths. Every mutating action must check the session itself.
+async function requireSession() {
+  const session = await getSession();
+  if (!session) throw new Error("Unauthorized");
+  return session;
+}
+
 async function logActivity(message: string, clientId?: string) {
   const session = await getSession();
   await db.insert(activityLogs).values({
@@ -51,6 +59,7 @@ function num(v: FormDataEntryValue | null) {
 }
 
 export async function createClient(formData: FormData) {
+  await requireSession();
   // Free প্ল্যানে ক্লায়েন্ট সীমা সার্ভার-সাইডে প্রয়োগ করা হয়
   const plan = await getChamberPlan();
   assertCanCreateClient(plan);
@@ -92,6 +101,7 @@ export async function createClient(formData: FormData) {
 }
 
 export async function updateClient(clientId: string, formData: FormData) {
+  await requireSession();
   const lawyerId = num(formData.get("lawyerId")) || 1;
   const taxpayerType = str(formData.get("taxpayerType")) || str(formData.get("clientType")) || "individual";
 
@@ -129,6 +139,7 @@ export async function updateClient(clientId: string, formData: FormData) {
 
 // ----------------- ব্যাংক হিসাব (Client Bank Accounts) [২৮] -----------------
 export async function createBankAccount(clientId: string, formData: FormData) {
+  await requireSession();
   const bankName = str(formData.get("bankName"));
   const branchName = str(formData.get("branchName"));
   const accountNumber = str(formData.get("accountNumber"));
@@ -153,6 +164,7 @@ export async function createBankAccount(clientId: string, formData: FormData) {
 }
 
 export async function deleteBankAccount(id: number, clientId: string) {
+  await requireSession();
   await db.delete(clientBankAccounts).where(eq(clientBankAccounts.id, id));
   await logActivity(`ব্যাংক হিসাব মুছে ফেলা হয়েছে (#${id})`, clientId);
   revalidatePath(`/clients/${clientId}`);
@@ -160,6 +172,7 @@ export async function deleteBankAccount(id: number, clientId: string) {
 
 // ----------------- দানকর ট্র্যাকিং (Gift Records - দানকর আইন, ১৯৯০) [১৬৩৯] -----------------
 export async function createGiftRecord(donorClientId: string, formData: FormData) {
+  await requireSession();
   const recipientName = str(formData.get("recipientName"));
   const relationship = str(formData.get("relationship")) || "other";
   const giftDescription = str(formData.get("giftDescription"));
@@ -186,6 +199,7 @@ export async function createGiftRecord(donorClientId: string, formData: FormData
 }
 
 export async function deleteGiftRecord(id: number, donorClientId: string) {
+  await requireSession();
   await db.delete(giftRecords).where(eq(giftRecords.id, id));
   await logActivity(`দান রেকর্ড মুছে ফেলা হয়েছে (#${id})`, donorClientId);
   revalidatePath(`/clients/${donorClientId}`);
@@ -193,6 +207,7 @@ export async function deleteGiftRecord(id: number, donorClientId: string) {
 }
 
 export async function addDocument(clientId: string, formData: FormData) {
+  await requireSession();
   await db.insert(documents).values({
     clientId,
     category: str(formData.get("category")),
@@ -208,12 +223,14 @@ export async function addDocument(clientId: string, formData: FormData) {
 }
 
 export async function updateDocumentStatus(documentId: string, clientId: string, status: string) {
+  await requireSession();
   await db.update(documents).set({ status }).where(eq(documents.id, documentId));
   revalidatePath(`/clients/${clientId}`);
   await recomputeAllReturnsForClient(clientId);
 }
 
 export async function deleteDocument(documentId: string, clientId: string) {
+  await requireSession();
   await db.delete(documents).where(eq(documents.id, documentId));
   revalidatePath(`/clients/${clientId}`);
   await recomputeAllReturnsForClient(clientId);
@@ -325,6 +342,7 @@ function readReturnForm(formData: FormData) {
 }
 
 export async function createTaxReturn(clientId: string, formData: FormData) {
+  await requireSession();
   // Free প্ল্যানে রিটার্ন সীমা সার্ভার-সাইডে প্রয়োগ করা হয়
   const plan = await getChamberPlan();
   assertCanCreateReturn(plan);
@@ -383,6 +401,7 @@ export async function createTaxReturn(clientId: string, formData: FormData) {
 }
 
 export async function updateTaxReturn(returnId: string, clientId: string, formData: FormData) {
+  await requireSession();
   const data = readReturnForm(formData);
   const { calculation, audit } = await computeReturnPayload(clientId, data);
 
@@ -438,6 +457,7 @@ export async function updateTaxReturn(returnId: string, clientId: string, formDa
 }
 
 export async function updateReturnStatus(returnId: string, clientId: string, status: string) {
+  await requireSession();
   await db.update(taxReturns).set({ status, updatedAt: new Date() }).where(eq(taxReturns.id, returnId));
   await logActivity(`রিটার্নের অবস্থা পরিবর্তন করা হয়েছে: ${status}`, clientId);
   revalidatePath(`/returns/${returnId}`);
@@ -446,6 +466,7 @@ export async function updateReturnStatus(returnId: string, clientId: string, sta
 }
 
 export async function bulkApplyQuickFixes(returnId: string, resolvedTitles: string[]) {
+  await requireSession();
   // Bulk Quick-Fix শুধু Pro প্ল্যানে — সার্ভার-সাইডে প্রয়োগ
   const plan = await getChamberPlan();
   assertIsPro(plan, "Bulk Quick-Fix");
@@ -514,6 +535,7 @@ export async function bulkApplyQuickFixes(returnId: string, resolvedTitles: stri
 }
 
 export async function undoBulkQuickFixes(returnId: string, titlesToUndo: string[]) {
+  await requireSession();
   const [ret] = await db.select().from(taxReturns).where(eq(taxReturns.id, returnId)).limit(1);
   if (!ret) throw new Error("Return not found");
 
@@ -595,6 +617,7 @@ async function recomputeAllReturnsForClient(clientId: string) {
 }
 
 export async function createDeadline(formData: FormData) {
+  await requireSession();
   const clientId = str(formData.get("clientId"));
   await db.insert(deadlines).values({
     clientId: clientId || null,
@@ -609,17 +632,20 @@ export async function createDeadline(formData: FormData) {
 }
 
 export async function updateDeadlineStatus(id: string, status: string) {
+  await requireSession();
   await db.update(deadlines).set({ status }).where(eq(deadlines.id, id));
   revalidatePath("/deadlines");
   revalidatePath("/dashboard");
 }
 
 export async function deleteDeadline(id: string) {
+  await requireSession();
   await db.delete(deadlines).where(eq(deadlines.id, id));
   revalidatePath("/deadlines");
 }
 
 export async function seedAnnualDeadlinesForClient(clientId: string) {
+  await requireSession();
   // প্রতি-ক্লায়েন্ট ডেডলাইন অটো-সিড শুধু Pro প্ল্যানে — সার্ভার-সাইডে প্রয়োগ
   const plan = await getChamberPlan();
   assertIsPro(plan, "প্রতি-ক্লায়েন্ট বার্ষিক ডেডলাইন অটো-সিড");
@@ -646,6 +672,7 @@ export async function seedAnnualDeadlinesForClient(clientId: string) {
 }
 
 export async function createBlogPost(formData: FormData) {
+  await requireSession();
   const title = str(formData.get("title"));
   const content = str(formData.get("content"));
   const authorName = str(formData.get("authorName")) || "বেনামী লেখক";

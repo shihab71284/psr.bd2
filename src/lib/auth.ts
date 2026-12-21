@@ -3,7 +3,9 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 
 const SESSION_COOKIE = "btcp_session";
-const secretString = process.env.AUTH_SECRET || "btcp-dev-secret-change-me-please-32chars";
+// Fail closed: no hardcoded fallback secret (it was public in the repo,
+// so anyone could forge a session if AUTH_SECRET was unset in Vercel).
+const secretString = process.env.AUTH_SECRET || "";
 const secret = new TextEncoder().encode(secretString);
 
 export type SessionPayload = {
@@ -26,6 +28,7 @@ export async function verifyPassword(password: string, hash: string) {
 }
 
 export async function createSessionToken(payload: SessionPayload) {
+  if (!secretString) throw new Error("AUTH_SECRET is not configured");
   return new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -34,6 +37,7 @@ export async function createSessionToken(payload: SessionPayload) {
 }
 
 export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
+  if (!secretString) return null;
   try {
     const { payload } = await jwtVerify(token, secret);
     return payload as unknown as SessionPayload;
@@ -47,7 +51,7 @@ export async function setSessionCookie(token: string) {
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: true,
-    sameSite: "none",
+    sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });

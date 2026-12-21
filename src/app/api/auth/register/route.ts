@@ -11,8 +11,8 @@ export async function POST(req: NextRequest) {
     if (!name || !email || !password) {
       return NextResponse.json({ error: "সকল তথ্য পূরণ করুন" }, { status: 400 });
     }
-    if (String(password).length < 6) {
-      return NextResponse.json({ error: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে" }, { status: 400 });
+    if (String(password).length < 8) {
+      return NextResponse.json({ error: "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে" }, { status: 400 });
     }
 
     const normalizedEmail = String(email).toLowerCase().trim();
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
         name,
         email: normalizedEmail,
         passwordHash,
-        role: role || "partner",
+        role: "partner", // never trust a client-supplied role
       })
       .returning();
 
