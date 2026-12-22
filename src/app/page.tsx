@@ -6,7 +6,10 @@ import LandingBlogSection, { BlogPostItem } from "@/components/LandingBlogSectio
 import LandingPublicityBanner from "@/components/LandingPublicityBanner";
 import LandingFooter from "@/components/LandingFooter";
 
-export const dynamic = "force-dynamic";
+// Public landing page (community blog posts only, no per-user/private data):
+// ISR instead of force-dynamic so the homepage is served from cache and
+// revalidated in the background every 5 minutes.
+export const revalidate = 300;
 
 export default async function HomePage() {
   // Fetch community blog posts from database / in-memory store
