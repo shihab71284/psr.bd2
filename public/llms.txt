@@ -2,6 +2,16 @@
 
 > Bangladesh tax compliance platform for tax lawyers and chambers: PSR (Proof of Submission of Return) preparation, Section 104 audit shield checks, Section 166 books tracking, client and return management, and deadline tracking under the Income Tax Act 2023.
 
+## Entity
+
+- Name: BTCP — Bangladesh Tax Compliance Platform (PSR.BD) / psr.bd
+- Founder: S M Sihabul Islam
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
+- Phone: +8801578-367800
+- Area served: Bangladesh
+- Knows about: Income Tax Act 2023, PSR (Section 264), Section 104 audit shield, Section 166 books of accounts, individual return filing, tax client/return/deadline management
+- Sister services: vatx.bd, shikka.bd, exporter.bd, taxcalculator.bd, entertainment.bd, gotax.si, rankhub.site
+
 ## Key pages
 
 - [Home](https://psr.bd/): Tax chamber compliance dashboard and PSR workflow.
@@ -22,6 +32,6 @@
 
 - [About](https://psr.bd/about) | [Contact](https://psr.bd/contact) | [Privacy](https://psr.bd/privacy) | [Terms](https://psr.bd/terms)
 - [Sitemap](https://psr.bd/sitemap.xml)
-- Address: 114, Alkaran, GPO, Kotowali, Chittagong - 4000, Bangladesh
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
 - Phone: +8801578-367800
-- Last updated: 21 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com
+- Last updated: 24 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com

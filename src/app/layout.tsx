@@ -75,15 +75,30 @@ const jsonLd = {
   url: "https://psr.bd/",
   logo: "https://psr.bd/favicon.svg",
   image: "https://psr.bd/og-image.svg",
-  telephone: "+8801578367800",
+  telephone: "+8801578-367800",
   email: "support@psr.bd",
   "priceRange": "$$",
   currenciesAccepted: "BDT",
   paymentAccepted: "Cash, Bank Transfer, bKash, Nagad",
   founder: {
     "@type": "Person",
+    "@id": "https://psr.bd/#founder",
     name: "S M Sihabul Islam"
   },
+  knowsAbout: [
+    "Income Tax Act 2023 (Bangladesh)",
+    "Proof of Submission of Return (PSR) under Section 264",
+    "Section 104 audit shield",
+    "Section 166 books of accounts",
+    "Individual income tax return filing in Bangladesh",
+    "Tax client, return and deadline management"
+  ],
+  serviceType: [
+    "Tax compliance platform",
+    "PSR preparation and verification support",
+    "Audit risk checking",
+    "Tax chamber client and return management"
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: "114, Alkaran, GPO, Kotowali",
@@ -171,6 +186,18 @@ const jsonLd = {
       }
     ]
   }
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://psr.bd/#website",
+  name: "BTCP — Bangladesh Tax Compliance Platform (PSR.BD)",
+  alternateName: ["psr.bd", "BTCP"],
+  url: "https://psr.bd/",
+  inLanguage: "bn",
+  publisher: { "@id": "https://psr.bd/#localbusiness" },
+  about: { "@id": "https://psr.bd/#localbusiness" },
 };
 
 const faqJsonLd = {
@@ -374,7 +401,7 @@ const faqJsonLd = {
       acceptedAnswer: {
         "@type": "Answer",
         inLanguage: "en",
-        text: "Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh. Phone: +8801578367800. Website: https://psr.bd/",
+        text: "Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000. Phone: +8801578-367800. Website: https://psr.bd/",
       },
     },
   ],
@@ -392,6 +419,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <script
           type="application/ld+json"

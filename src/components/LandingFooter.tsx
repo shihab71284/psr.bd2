@@ -147,7 +147,23 @@ export default function LandingFooter() {
             ঠিকানা: 114, Alkaran, GPO, Kotowali, Chittagong, 4000 · ফোন:{" "}
             <a href="tel:+8801578367800" className="hover:text-emerald-700">+8801578-367800</a>
           </p>
-          <p className="mt-1 text-xs text-slate-500">সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬ · পর্যালোচনা: S M Sihabul Islam</p>
+          <p className="mt-1 text-xs text-slate-500">সর্বশেষ হালনাগাদ: ২৪ ডিসেম্বর ২০২৬ · পর্যালোচনা: S M Sihabul Islam</p>
+        </div>
+
+        {/* Sister sites */}
+        <div className="mt-12 border-t border-slate-200/80 pt-6">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            আমাদের অন্যান্য সেবা
+          </h4>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            <li><a href="https://vatx.bd" className="hover:text-emerald-700 transition-colors">vatx.bd — ভ্যাট ও ট্যাক্স টুল</a></li>
+            <li><a href="https://shikka.bd" className="hover:text-emerald-700 transition-colors">shikka.bd — শিক্ষা ও MCQ প্রস্তুতি</a></li>
+            <li><a href="https://exporter.bd" className="hover:text-emerald-700 transition-colors">exporter.bd — রপ্তানি ও HS কোড</a></li>
+            <li><a href="https://taxcalculator.bd" className="hover:text-emerald-700 transition-colors">taxcalculator.bd — কাস্টমস শুল্ক ক্যালকুলেটর</a></li>
+            <li><a href="https://entertainment.bd" className="hover:text-emerald-700 transition-colors">entertainment.bd — Tayyib Vista</a></li>
+            <li><a href="https://gotax.si" className="hover:text-emerald-700 transition-colors">gotax.si — IRS নোটিস ব্যাখ্যা</a></li>
+            <li><a href="https://rankhub.site" className="hover:text-emerald-700 transition-colors">rankhub.site — SEO, GEO ও AEO</a></li>
+          </ul>
         </div>
 
         {/* Bottom bar */}

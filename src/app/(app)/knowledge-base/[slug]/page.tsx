@@ -40,10 +40,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     headline: article.titleBn,
     description: article.summaryBn,
     inLanguage: "bn",
-    dateModified: "2026-12-21",
+    dateModified: article.slug === "individual-return-guide" ? "2026-12-24" : "2026-12-21",
     author: { "@type": "Person", name: "S M Sihabul Islam" },
     reviewedBy: { "@type": "Person", name: "S M Sihabul Islam" },
-    publisher: { "@type": "Organization", name: "BTCP — PSR.BD", url: "https://psr.bd/" },
+    publisher: { "@type": "Organization", "@id": "https://psr.bd/#localbusiness", name: "BTCP — PSR.BD", url: "https://psr.bd/" },
     mainEntityOfPage: `https://psr.bd/knowledge-base/${article.slug}`,
   };
   const faqJsonLd = article.faqBn?.length
@@ -69,7 +69,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">{article.categoryBn}</p>
         <h1 className="mt-2 text-3xl font-semibold text-slate-900">{article.titleBn}</h1>
         <p className="mt-2 text-xs text-slate-500">
-          সর্বশেষ হালনাগাদ: <time dateTime="2026-12-21">২১ ডিসেম্বর ২০২৬</time> · পর্যালোচনা: S M Sihabul Islam
+          সর্বশেষ হালনাগাদ: {article.slug === "individual-return-guide" ? <time dateTime="2026-12-24">২৪ ডিসেম্বর ২০২৬</time> : <time dateTime="2026-12-21">২১ ডিসেম্বর ২০২৬</time>} · পর্যালোচনা: S M Sihabul Islam
         </p>
       </div>
       <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
