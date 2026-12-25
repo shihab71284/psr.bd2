@@ -118,6 +118,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <nav aria-label="সম্পর্কিত গাইড ও টুল" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-base font-semibold text-slate-900">সম্পর্কিত গাইড ও টুল</h2>
         <ul className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+          <li><Link href="/psr-guide" className="text-emerald-700 hover:underline">PSR সম্পূর্ণ গাইড (পিলার পেজ)</Link></li>
           <li><Link href="/calculators" className="text-emerald-700 hover:underline">ফ্রি ট্যাক্স ক্যালকুলেটর</Link></li>
           <li><Link href="/guides/a-challan-sonali-bank-e-challan-guide" className="text-emerald-700 hover:underline">এ-চালান ও সোনালী ব্যাংক ই-চালান গাইড</Link></li>
           <li><Link href="/deadlines" className="text-emerald-700 hover:underline">জাতীয় কর সময়সীমা ক্যালেন্ডার</Link></li>

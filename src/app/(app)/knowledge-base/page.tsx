@@ -11,6 +11,11 @@ export default function KnowledgeBasePage() {
         <p className="mt-1 text-sm text-slate-500">আয়কর আইন ২০২৩, অর্থ আইন ২০২৫ ও ভ্যাট আইন ভিত্তিক ব্যবহারিক নির্দেশিকা।</p>
       </div>
 
+      <Link href="/psr-guide" className="block rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm transition hover:shadow-md">
+        <h2 className="font-semibold text-emerald-900">PSR সম্পূর্ণ গাইড</h2>
+        <p className="mt-1 text-sm text-slate-600">পিএসআর কী, কোথায় লাগে, কীভাবে পাবেন ও যাচাই করবেন — রিটার্ন গাইড, ক্যালকুলেটর ও চালান গাইডসহ এক পেজে।</p>
+      </Link>
+
       {categories.map((cat) => (
         <div key={cat}>
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">{cat}</h2>
