@@ -35,4 +35,11 @@
 - [Sitemap](https://psr.bd/sitemap.xml)
 - Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
 - Phone: +8801578-367800
-- Last updated: 24 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com
+- Last updated: 26 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com
+
+## New guides (26 December 2026)
+
+- [Trade Licence Renewal PSR & Zero Return](https://psr.bd/knowledge-base/zero-return-psr-trade-licence-renewal): New licence needs only TIN certificate; renewal needs latest-year PSR; zero return gives a valid PSR.
+- [Return Verify / PSR Check Online](https://psr.bd/knowledge-base/return-verify-psr-check-online): Check filing status without login using TIN and assessment year; download acknowledgement from Tax record.
+- [e-Return Password Reset & OTP Problems](https://psr.bd/knowledge-base/e-return-password-reset-otp-problem): Forgot Password reset with registered mobile OTP; why OTP may not arrive.
+- [Revised Return (Section 180)](https://psr.bd/knowledge-base/revised-return-section-180): Correct a filed return once within 180 days with written reasons.

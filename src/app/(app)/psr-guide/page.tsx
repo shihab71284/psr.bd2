@@ -28,6 +28,10 @@ const CLUSTER = [
   { href: "/knowledge-base/tds-source-tax-adjustment-bd", title: "উৎসে কর (TDS) সমন্বয়", note: "পিএসআর না থাকলে উৎসে কর ৫০% বেশি হারে কাটা হয় — যেমন ব্যাংক মুনাফায় ১০%-এর বদলে ১৫%।" },
   { href: "/knowledge-base/sanchaypatra-tax-deduction-rules", title: "সঞ্চয়পত্রের কর কর্তনের নিয়ম", note: "১০ লাখ টাকার বেশি সঞ্চয়পত্র/এফডিআরে পিএসআর লাগে।" },
   { href: "/guides/a-challan-sonali-bank-e-challan-guide", title: "এ-চালান ও সোনালী ব্যাংক ই-চালান গাইড", note: "রিটার্নের বাকি কর পরিশোধের ধাপে ধাপে নিয়ম।" },
+  { href: "/knowledge-base/zero-return-psr-trade-licence-renewal", title: "ট্রেড লাইসেন্স নবায়নে PSR ও জিরো রিটার্ন", note: "নতুন লাইসেন্সে টিন সনদ, নবায়নে পিএসআর; আয় কম হলেও জিরো রিটার্নে বৈধ পিএসআর।" },
+  { href: "/knowledge-base/return-verify-psr-check-online", title: "রিটার্ন জমা হয়েছে কি না অনলাইনে যাচাই", note: "লগইন ছাড়াই Return Verify/PSR পেজে টিন ও করবর্ষ দিয়ে চেক করুন।" },
+  { href: "/knowledge-base/e-return-password-reset-otp-problem", title: "ই-রিটার্ন পাসওয়ার্ড রিসেট ও OTP সমস্যা", note: "Forgot Password দিয়ে OTP-তে নতুন পাসওয়ার্ড; OTP না এলে করণীয়।" },
+  { href: "/knowledge-base/revised-return-section-180", title: "রিটার্নে ভুল হলে সংশোধিত রিটার্ন (ধারা ১৮০)", note: "১৮০ দিনের মধ্যে একবার, লিখিত কারণসহ সংশোধনের নিয়ম।" },
   { href: "/calculators", title: "ফ্রি ট্যাক্স ক্যালকুলেটর", note: "রিটার্ন দেওয়ার আগে নিজের করের হিসাব যাচাই করুন।" },
   { href: "/deadlines", title: "জাতীয় কর সময়সীমা ক্যালেন্ডার", note: "কোন তারিখের মধ্যে দিলে রেয়াত, কখন থেকে বাড়তি কর।" },
 ];
@@ -38,6 +42,10 @@ const FAQ = [
   { q: "পিএসআর কীভাবে যাচাই করা হয়?", a: "ব্যাংক ও অফিস এনবিআরের Return Verify পেজে টিন ও করবর্ষ বসিয়ে যাচাই করতে পারে — লগইন লাগে না। নাম, টিন ও করবর্ষ মিললেই পিএসআর বৈধ।" },
   { q: "আয় করমুক্ত সীমার নিচে হলেও কি পিএসআর পাওয়া যায়?", a: "হ্যাঁ। শূন্য-কর (জিরো) রিটার্ন দাখিল করেও বৈধ পিএসআর পাওয়া যায়।" },
   { q: "টিন সনদ থাকলেই কি পিএসআর লাগবে না?", a: "ধারা ২৬৪-এর ১২টি ক্ষেত্রে (যেমন প্রথমবার ট্রেড লাইসেন্স, ক্রেডিট কার্ড) টিন সনদই যথেষ্ট। বাকি তালিকাভুক্ত সেবায় — যেমন ২০ লাখ টাকার বেশি ব্যাংক ঋণ বা ট্রেড লাইসেন্স নবায়নে — পিএসআর লাগে।" },
+  { q: "ট্রেড লাইসেন্স নবায়নে কি পিএসআর লাগবেই?", a: "হ্যাঁ, সিটি কর্পোরেশন/পৌরসভায় নবায়নে সর্বশেষ করবর্ষের পিএসআর লাগে; প্রথমবার নতুন লাইসেন্সে টিন সনদই যথেষ্ট। আয় কম হলে জিরো রিটার্ন দিয়েও বৈধ পিএসআর পাওয়া যায়।" },
+  { q: "রিটার্ন জমা হয়েছে কি না অনলাইনে কীভাবে যাচাই করব?", a: "etaxnbr.gov.bd-র ReturnVerify/PSR পেজে টিন ও করবর্ষ বসিয়ে Verify চাপলেই লগইন ছাড়াই ফল দেখা যায়। প্রাপ্তিস্বীকারপত্র ডাউনলোড করতে লগইন করে Tax record মেনুতে যান।" },
+  { q: "ই-রিটার্ন পাসওয়ার্ড ভুলে গেলে কী করব?", a: "লগইন পেজে Forgot Password-এ ক্লিক করে টিন ও নিবন্ধিত মোবাইলে আসা OTP দিয়ে নতুন পাসওয়ার্ড সেট করুন। নতুন করে রেজিস্ট্রেশন করবেন না।" },
+  { q: "রিটার্নে ভুল হলে সংশোধন করা যায় কি?", a: "হ্যাঁ, ধারা ১৮০ অনুযায়ী মূল রিটার্নের ১৮০ দিনের মধ্যে একবার, লিখিত কারণসহ সংশোধিত রিটার্ন দেওয়া যায়; বাড়তি কর হলে পরিশোধ করতে হয়।" },
 ];
 
 export default function PsrGuidePage() {
@@ -49,7 +57,7 @@ export default function PsrGuidePage() {
         headline: "PSR সম্পূর্ণ গাইড: পিএসআর কী, কোথায় লাগে, কীভাবে পাবেন ও যাচাই করবেন",
         description: metadata.description,
         inLanguage: "bn",
-        dateModified: "2026-12-25",
+        dateModified: "2026-12-26",
         author: { "@type": "Person", name: "S M Sihabul Islam" },
         reviewedBy: { "@type": "Person", name: "S M Sihabul Islam" },
         publisher: { "@type": "Organization", "@id": "https://psr.bd/#localbusiness", name: "BTCP — PSR.BD", url: "https://psr.bd/" },
@@ -74,7 +82,7 @@ export default function PsrGuidePage() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">পিএসআর সম্পূর্ণ গাইড</p>
         <h1 className="mt-2 text-3xl font-semibold text-slate-900">PSR সম্পূর্ণ গাইড: পিএসআর কী, কোথায় লাগে, কীভাবে পাবেন</h1>
-        <p className="mt-2 text-xs text-slate-500">সর্বশেষ হালনাগাদ: <time dateTime="2026-12-25">২৫ ডিসেম্বর ২০২৬</time> · পর্যালোচনা: S M Sihabul Islam</p>
+        <p className="mt-2 text-xs text-slate-500">সর্বশেষ হালনাগাদ: <time dateTime="2026-12-26">২৬ ডিসেম্বর ২০২৬</time> · পর্যালোচনা: S M Sihabul Islam</p>
       </div>
       <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
         <h2 className="text-base font-semibold text-emerald-900">সংক্ষেপে উত্তর</h2>

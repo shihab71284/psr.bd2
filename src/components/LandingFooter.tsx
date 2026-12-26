@@ -134,6 +134,9 @@ export default function LandingFooter() {
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             <li><Link href="/knowledge-base/individual-return-guide" className="hover:text-emerald-700 transition-colors">আয়কর রিটার্ন দাখিল ২০২৬-২৭ গাইড</Link></li>
             <li><Link href="/knowledge-base/psr-certificate-section-264" className="hover:text-emerald-700 transition-colors">পিএসআর (PSR) কী — ধারা ২৬৪</Link></li>
+            <li><Link href="/psr-guide" className="hover:text-emerald-700 transition-colors">PSR সম্পূর্ণ গাইড</Link></li>
+            <li><Link href="/knowledge-base/zero-return-psr-trade-licence-renewal" className="hover:text-emerald-700 transition-colors">ট্রেড লাইসেন্স নবায়নে PSR ও জিরো রিটার্ন</Link></li>
+            <li><Link href="/knowledge-base/return-verify-psr-check-online" className="hover:text-emerald-700 transition-colors">রিটার্ন জমা যাচাই (Return Verify)</Link></li>
             <li><Link href="/knowledge-base/psr-for-bank-loan-bangladesh" className="hover:text-emerald-700 transition-colors">ব্যাংক লোনের জন্য পিএসআর</Link></li>
             <li><Link href="/knowledge-base/minimum-tax-bangladesh-2026" className="hover:text-emerald-700 transition-colors">ন্যূনতম আয়কর ২০২৬-২৭</Link></li>
             <li><Link href="/knowledge-base/investment-tax-rebate-calculation" className="hover:text-emerald-700 transition-colors">বিনিয়োগ কর রেয়াত হিসাব</Link></li>

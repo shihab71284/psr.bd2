@@ -97,6 +97,24 @@ export default function BdtaxTaxmateComparisonPage() {
           ধারা ২৬৪, ১০৪ ও ১৬৬ গাইড পড়ুন
         </Link>
         <Link
+          href="/psr-guide"
+          className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+        >
+          PSR সম্পূর্ণ গাইড পড়ুন
+        </Link>
+        <Link
+          href="/about"
+          className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+        >
+          আমাদের সম্পর্কে
+        </Link>
+        <Link
+          href="/contact"
+          className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+        >
+          যোগাযোগ
+        </Link>
+        <Link
           href="/lawyers"
           className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
         >

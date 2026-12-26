@@ -27,6 +27,9 @@ export default function AboutPage() {
         </p>
       </div>
       <div className="mt-6 flex gap-4 text-sm font-semibold text-emerald-700">
+        <Link href="/psr-guide" className="underline">PSR সম্পূর্ণ গাইড</Link>
+        <Link href="/knowledge-base" className="underline">জ্ঞানভান্ডার</Link>
+        <Link href="/compare/bdtax-taxmate-alternative" className="underline">BDTax/Taxmate তুলনা</Link>
         <Link href="/contact" className="underline">Contact Us</Link>
         <Link href="/privacy" className="underline">Privacy Policy</Link>
         <Link href="/terms" className="underline">Terms &amp; Conditions</Link>
